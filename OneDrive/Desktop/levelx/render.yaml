@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: tezly-api
+    runtime: node
+    rootDir: OneDrive/Desktop/levelx/backend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health/live
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: tezly
+      - key: ALLOWED_ORIGINS
+        sync: false
